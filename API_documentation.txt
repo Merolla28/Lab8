@@ -1,0 +1,74 @@
+ API Endpoints
+
+1.  Get All Books
+
+Endpoint: /books 
+Method: GET 
+Description: Returns all books.
+
+Successful Response — 200 OK
+
+[ { “id”: 1, 
+    “title”: “The Great Gatsby”, 
+    “author”: “F. Scott Fitzgerald”, 
+    “year”: 1925, 
+    “available”: true 
+}]
+
+2.  Get Book by ID
+
+Endpoint: /books/:id 
+Method: GET 
+Description: Returns a book with the specified ID. 
+
+Example: /books/1
+
+Successful Response — 200 OK
+
+{ “id”: 1, 
+  “title”: “The Great Gatsby”, 
+  “author”: “F. Scott Fitzgerald”,
+  “year”: 1925, 
+  “available”: true 
+}
+
+Error Response — 404 Not Found 
+Returned if the book does not exist.
+
+3.  Add a New Book
+
+Endpoint: /books 
+Method: POST 
+Description: Adds a new book using the request body.
+
+Request Body:
+
+{ “title”: “The Hobbit”, “author”: “J.R.R. Tolkien”, “year”: 1937 }
+
+Successful Response — 201 Created
+
+{ “id”: 2, 
+  “title”: “The Hobbit”, 
+  “author”: “J.R.R. Tolkien”, 
+  “year”: 1937, 
+  “available”: true 
+}
+
+The new book receives the next available ID and is automatically marked as available.
+
+Error Response — 400 Bad Request 
+Returned if the title or author is missing.
+
+4.  Delete a Book
+
+Endpoint: /books/:id 
+Method: DELETE 
+Description: Deletes a book with the specified ID. 
+
+Example: /books/1
+
+Successful Response — 200 OK 
+The book is deleted successfully.
+
+Error Response — 404 Not Found 
+Returned if the book does not exist.
